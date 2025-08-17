@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @map("_id") @db.ObjectId
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+}
+
+model Translation {
+  id             String   @id @map("_id") @db.ObjectId
+  userId         String   @db.ObjectId
+  sourceText     String
+  translatedText String
+  targetLang     String
+  createdAt      DateTime @default(now())
+
+  @@index([userId])
+}
